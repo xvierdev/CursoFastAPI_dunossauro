@@ -42,6 +42,9 @@ quote-style = 'single'
 pythonpath = "."
 addopts = '-p no:warnings'
 
+[tool.typos.files]
+extend-exclude = ["*.md"]
+
 [tool.taskipy.tasks]
 pre_lint = 'typos'
 lint = 'ruff check'
