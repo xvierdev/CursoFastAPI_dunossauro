@@ -2,45 +2,45 @@ from http import HTTPStatus
 
 
 def test_client_deve_retornar_ok_e_ola_mundo(client):
-    response = client.get('/')
+    response = client.get("/")
 
     assert response.status_code == HTTPStatus.OK
-    assert response.json() == {'message': 'Olá mundo!'}
+    assert response.json() == {"message": "Olá mundo!"}
 
 
 def test_client_deve_retornar_ok_e_html(client):
-    response = client.get('/html/')
+    response = client.get("/html/")
 
     assert response.status_code == HTTPStatus.OK
-    assert response.text == '<html><body><h1>Olá mundo!</h1></body></html>'
+    assert response.text == "<html><body><h1>Olá mundo!</h1></body></html>"
 
 
 def test_create_user(client):
     response = client.post(
-        '/user',
+        "/user",
         json={
-            'username': 'testuser',
-            'email': 'testuser@example.com',
-            'password': 'testpassword',
+            "username": "testuser",
+            "email": "testuser@example.com",
+            "password": "testpassword",
         },
     )
     assert response.status_code == HTTPStatus.CREATED
     assert response.json() == {
-        'username': 'testuser',
-        'email': 'testuser@example.com',
-        'id': 1,
+        "username": "testuser",
+        "email": "testuser@example.com",
+        "id": 1,
     }
 
 
 def test_read_users(client):
-    response = client.get('/users/')
+    response = client.get("/users/")
     assert response.status_code == HTTPStatus.OK
     assert response.json() == {
-        'users': [
+        "users": [
             {
-                'username': 'testuser',
-                'email': 'testuser@example.com',
-                'id': 1,
+                "username": "testuser",
+                "email": "testuser@example.com",
+                "id": 1,
             }
         ]
     }
@@ -48,36 +48,33 @@ def test_read_users(client):
 
 def test_update_user(client):
     response = client.put(
-        '/users/1',
+        "/users/1",
         json={
-            'username': 'Wilka',
-            'email': 'wilka@gmail.com',
-            'password': 'amelhor',
+            "username": "Wilka",
+            "email": "wilka@gmail.com",
+            "password": "amelhor",
         },
     )
 
     assert response.status_code == HTTPStatus.OK
-    assert response.json() == {'username': 'Wilka',
-                               'email': 'wilka@gmail.com', 'id': 1}
+    assert response.json() == {"username": "Wilka", "email": "wilka@gmail.com", "id": 1}
 
 
 def test_update_user_fail(client):
     response = client.put(
-        '/user/0',
+        "/user/0",
         json={
-            'username': 'qualquer',
-            'email': 'alguma@coisa.com',
-            'password': 'qualquercoisa'
-        }
+            "username": "qualquer",
+            "email": "alguma@coisa.com",
+            "password": "qualquercoisa",
+        },
     )
 
     assert response.status_code == HTTPStatus.NOT_FOUND
 
 
 def test_delete_user(client):
-    response = client.delete(
-        '/users/1'
-    )
+    response = client.delete("/users/1")
 
     assert response.status_code == HTTPStatus.OK
-    assert response.json() == {'message': 'User deleted'}
+    assert response.json() == {"message": "User deleted"}
