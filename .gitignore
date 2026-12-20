@@ -9,3 +9,7 @@ __pycache__
 .mypy_cache
 .ruff_cache
 .vscode
+
+.coverage
+coverage.xml
+htmlcov/
